@@ -1,0 +1,56 @@
+"use client";
+
+import { useRouter, useSearchParams } from "next/navigation";
+import { Button } from "@/components/ui/button";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+
+interface PaginationProps {
+  page: number;
+  totalPages: number;
+  hasNext: boolean;
+  hasPrev: boolean;
+}
+
+export function Pagination({
+  page,
+  totalPages,
+  hasNext,
+  hasPrev,
+}: PaginationProps) {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
+  function goToPage(newPage: number) {
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("page", String(newPage));
+    router.push(`?${params.toString()}`);
+  }
+
+  if (totalPages <= 1) return null;
+
+  return (
+    <div className="flex items-center justify-center gap-4 pt-12">
+      <Button
+        variant="outline"
+        size="sm"
+        onClick={() => goToPage(page - 1)}
+        disabled={!hasPrev}
+      >
+        <ChevronLeft className="size-4" />
+        Previous
+      </Button>
+      <span className="text-sm text-muted-foreground">
+        Page {page} of {totalPages}
+      </span>
+      <Button
+        variant="outline"
+        size="sm"
+        onClick={() => goToPage(page + 1)}
+        disabled={!hasNext}
+      >
+        Next
+        <ChevronRight className="size-4" />
+      </Button>
+    </div>
+  );
+}

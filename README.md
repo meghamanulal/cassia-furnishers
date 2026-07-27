@@ -1,36 +1,87 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Cassia Furnishers
 
-## Getting Started
+Premium furniture e-commerce platform built with Next.js 15, MongoDB, and modern web technologies.
 
-First, run the development server:
+## Quick Start
 
 ```bash
+# Install dependencies
+npm install
+
+# Configure environment
+cp .env.example .env.local
+# Required: MONGODB_URI, AUTH_SECRET (min 32 chars)
+# Optional: SEED_ADMIN_EMAIL, SEED_ADMIN_PASSWORD for admin user
+
+# Seed categories + admin user
+npm run seed
+
+# Seed sample products (requires categories seeded first)
+npm run seed:products
+
+# Start development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) — Health check at `/api/health`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Frontend:** Next.js 15, TypeScript, Tailwind CSS v4, ShadCN UI
+- **Backend:** Server Actions, API Routes
+- **Database:** MongoDB Atlas + Mongoose
+- **Auth:** NextAuth (Phase 2)
+- **Media:** Cloudinary (Phase 4)
+- **Payments:** Razorpay (Phase 3)
+- **Animations:** Framer Motion, GSAP, Lenis
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+├── app/(store)/     # Customer-facing pages
+├── app/(admin)/     # Admin dashboard (Phase 5)
+├── app/api/         # API routes
+├── actions/         # Server Actions
+├── components/      # UI components
+├── config/          # App & env configuration
+├── lib/             # Utilities & integrations
+├── models/          # Mongoose schemas
+└── types/           # TypeScript definitions
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Documentation
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- [Architecture](./docs/ARCHITECTURE.md)
+- [Database Design](./docs/DATABASE.md)
+- [Development Phases](./docs/PHASES.md)
 
-## Deploy on Vercel
+## Development Phases
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Phase | Status |
+|-------|--------|
+| 1 — Foundation | ✅ Complete |
+| 2 — Auth & DB | ✅ Complete |
+| 3 — E-commerce | ✅ Complete |
+| 4 — Bulk Import | ✅ Complete |
+| 5 — Admin Dashboard | ✅ Complete |
+| 6 — Animations & SEO | ✅ Complete |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Scripts
+
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start dev server |
+| `npm run build` | Production build |
+| `npm run seed` | Seed categories + admin user |
+| `npm run seed:products` | Seed sample products |
+| `npm run typecheck` | TypeScript check |
+| `npm run lint` | ESLint |
+
+## Deployment
+
+See [Deployment Guide](./docs/DEPLOYMENT.md) for production checklist and Vercel setup.
+
+## License
+
+Private — Cassia Furnishers
