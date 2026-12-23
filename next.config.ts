@@ -22,6 +22,11 @@ const nextConfig: NextConfig = {
         hostname: "images.unsplash.com",
         pathname: "/**",
       },
+      {
+        protocol: "https",
+        hostname: "www.supreme.co.in",
+        pathname: "/uploads/images/**",
+      },
     ],
     formats: ["image/avif", "image/webp"],
   },

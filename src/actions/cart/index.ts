@@ -14,7 +14,8 @@ export type ActionResult<T = void> = {
 };
 
 export async function getCart(): Promise<CartSummary> {
-  return getCartSummary();
+  // Called while rendering pages, where cookies can't be written.
+  return getCartSummary({ readOnly: true });
 }
 
 export async function addToCart(
